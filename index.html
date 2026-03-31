@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>哲学镜像 · 心智探询</title>
+    <!-- 极简现代字体 + 优雅图标库 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0B0B0F;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        /* 精致导航栏 */
+        .philosophy-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            background: rgba(18, 18, 24, 0.68);
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.25s ease;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0.9rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 500;
+            letter-spacing: -0.2px;
+        }
+
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(220, 220, 240, 0.08);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            border: 0.5px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .brand-icon i {
+            font-size: 1rem;
+            color: #D4D4E6;
+        }
+
+        .brand-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #EEEEF5;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-item {
+            background: transparent;
+            border: none;
+            font-size: 0.85rem;
+            font-weight: 450;
+            color: #B9B9CE;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.2rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.2px;
+        }
+
+        .nav-item i {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        .nav-item:hover {
+            color: #F0F0FC;
+        }
+
+        .nav-item:hover i {
+            opacity: 1;
+        }
+
+        .reset-nav-btn {
+            background: rgba(220, 220, 240, 0.06);
+            border-radius: 40px;
+            padding: 0.4rem 1rem;
+            border: 0.5px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .reset-nav-btn:hover {
+            background: rgba(220, 220, 240, 0.14);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* 主测试卡片容器 */
+        .test-slate {
+            max-width: 880px;
+            width: 100%;
+            background: #131316;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(255, 255, 255, 0.03) inset;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            margin: 5rem 1.5rem 2rem 1.5rem;
+        }
+
+        .probe-header {
+            padding: 1.8rem 2rem 1rem 2rem;
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1rem;
+        }
+
+        .question-counter {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            color: #9CA3AF;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.25rem 0.9rem;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .question-counter i {
+            font-size: 0.7rem;
+            color: #A0A0B0;
+        }
+
+        .progress-elegant {
+            margin-top: 0.75rem;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill-smooth {
+            width: 0%;
+            height: 100%;
+            background: #E0E0E8;
+            border-radius: 4px;
+            transition: width 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .inquiry-card {
+            padding: 2rem 2rem 1.2rem 2rem;
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            transition: opacity 0.2s ease;
+        }
+
+        .inquiry-text {
+            font-size: 1.7rem;
+            font-weight: 500;
+            line-height: 1.4;
+            letter-spacing: -0.2px;
+            color: #F1F1F4;
+            margin-bottom: 2rem;
+            font-feature-settings: 'ss02' on;
+            padding-right: 0.5rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .options-elegant {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            flex: 1;
+        }
+
+        .option-tile {
+            background: #1C1C22;
+            border: 0.5px solid rgba(255, 255, 255, 0.04);
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            backdrop-filter: blur(2px);
+        }
+
+        .option-tile:hover {
+            background: #25252D;
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateX(3px);
+        }
+
+        .option-tile:active {
+            transform: scale(0.98);
+            background: #2A2A32;
+        }
+
+        .option-prefix-light {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #8E8E9E;
+            background: rgba(255, 255, 255, 0.03);
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            flex-shrink: 0;
+            font-family: monospace;
+        }
+
+        .option-tile.selected {
+            background: #2A2A32;
+            border-left: 2px solid #DDDDEE;
+            border-color: #DDDDEE;
+        }
+
+        .option-tile.selected .option-prefix-light {
+            background: #E0E0E8;
+            color: #0F0F12;
+            font-weight: 600;
+        }
+
+        .option-description {
+            font-size: 0.96rem;
+            line-height: 1.45;
+            color: #D1D1DB;
+            font-weight: 400;
+        }
+
+        .navigation-elegant {
+            padding: 1.4rem 2rem 2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 0.5px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-control {
+            background: transparent;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.7rem 1.3rem;
+            border-radius: 3rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 0.2px;
+            color: #C7C7D4;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .nav-control i {
+            font-size: 0.85rem;
+        }
+
+        .nav-control:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #F5F5FC;
+        }
+
+        .nav-control:active {
+            transform: scale(0.96);
+        }
+
+        .nav-control.disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* 愚人节页面 — 粉红可爱风格 */
+        .april-reveal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #FFE6F0, #FFC0D0);
+            z-index: 300;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .prank-card {
+            position: relative;
+            z-index: 20;
+            background: rgba(255, 245, 250, 0.92);
+            backdrop-filter: blur(16px);
+            padding: 2.5rem 3rem;
+            border-radius: 3rem;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 140, 170, 0.6);
+            animation: smoothPop 0.55s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+        }
+
+        .prank-card h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            background: linear-gradient(125deg, #E85D9E, #FF8AAE);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .prank-card p {
+            font-size: 1.3rem;
+            color: #C4456E;
+            font-weight: 500;
+        }
+
+        .reset-btn {
+            margin-top: 2.2rem;
+            background: #FF88B2;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 3rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(232, 93, 158, 0.3);
+        }
+
+        .reset-btn:hover {
+            background: #FF9EBD;
+            transform: scale(1.02);
+        }
+
+        /* 气球样式 — 圆形可爱 */
+        .balloon-light {
+            position: absolute;
+            bottom: -100px;
+            pointer-events: none;
+            z-index: 15;
+            animation: floatUpwards linear forwards;
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.08));
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 35%, #FFB7C5, #FF6B8E);
+            box-shadow: inset -5px -5px 0px rgba(0,0,0,0.05), 0 5px 12px rgba(0,0,0,0.1);
+        }
+
+        @keyframes floatUpwards {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(8deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes smoothPop {
+            0% { opacity: 0; transform: scale(0.96); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* 礼花粒子容器 */
+        .confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 350;
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #222229;
+            color: #E0E0E8;
+            padding: 10px 20px;
+            border-radius: 48px;
+            font-size: 0.8rem;
+            font-weight: 450;
+            backdrop-filter: blur(12px);
+            border: 0.5px solid rgba(255,255,240,0.1);
+            z-index: 400;
+            font-family: 'Inter', monospace;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 700px) {
+            .nav-container { padding: 0.7rem 1.2rem; }
+            .brand-text { font-size: 0.95rem; }
+            .nav-links { gap: 0.8rem; }
+            .nav-item { font-size: 0.75rem; }
+            .test-slate { margin: 4.5rem 1rem 1.5rem 1rem; }
+            .inquiry-text { font-size: 1.4rem; }
+            .option-description { font-size: 0.88rem; }
+            .prank-card h1 { font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<nav class="philosophy-nav" id="mainNav">
+    <div class="nav-container">
+        <div class="brand">
+            <div class="brand-icon"><i class="fas fa-brain"></i></div>
+            <span class="brand-text">哲学镜像 · 心智探询</span>
+        </div>
+        <div class="nav-links">
+            <button class="nav-item" id="navAboutBtn"><i class="fas fa-compass"></i><span>关于探询</span></button>
+            <button class="nav-item reset-nav-btn" id="navResetBtn"><i class="fas fa-sync-alt"></i><span>重置旅程</span></button>
+        </div>
+    </div>
+</nav>
+
+<!-- 主测试容器 -->
+<div class="test-slate" id="appContainer">
+    <div class="probe-header">
+        <div class="meta-row">
+            <div class="question-counter"><i class="fas fa-feather-alt"></i><span id="currentQNumber">01</span><span style="margin:0 2px">/</span><span>20</span></div>
+        </div>
+        <div class="progress-elegant"><div class="progress-fill-smooth" id="delicateProgress"></div></div>
+    </div>
+    <div class="inquiry-card" id="dynamicCard"></div>
+    <div class="navigation-elegant">
+        <button class="nav-control" id="prevControlBtn"><i class="fas fa-arrow-left"></i><span>回溯</span></button>
+        <button class="nav-control" id="nextControlBtn"><span>前行</span><i class="fas fa-arrow-right"></i></button>
+    </div>
+</div>
+
+<!-- 愚人节页面 -->
+<div class="april-reveal" id="foolsLayer">
+    <div class="prank-card">
+        <h1>🎉 哈哈 · 你被骗了 🎉</h1>
+        <p>愚人节快乐 — 人格镜像只是一场优雅玩笑</p>
+        <button class="reset-btn" id="resetExperienceBtn"><i class="fas fa-undo-alt"></i> 重新对话</button>
+    </div>
+</div>
+
+<script>
+    // ------------------- 问卷数据 (完整20题) -------------------
+    const PHILOSOPHY_QUESTIONS = [
+        { text: "假如你发现自己生活在《黑客帝国》式的母体中，现实只是代码。你会：", options: [
+            { code: "A", text: "必须回到现实，即便现实是荒凉的废墟。" },
+            { code: "B", text: "只要代码提供的感官体验足够真实，我愿意留下。" },
+            { code: "C", text: "无论代码还是物质，本质都是虚妄的，哪边都一样。" },
+            { code: "D", text: "尝试掌握代码的逻辑，成为母体的建设者。" }
+        ]},
+        { text: "科学目前无法证明“美”的存在，你认为“美”是：", options: [
+            { code: "A", text: "客观存在的比例与秩序，只是我们还没测量出来。" },
+            { code: "B", text: "大脑进化出的某种有利于生存的生理反应。" },
+            { code: "C", text: "纯粹的主观建构，不同文明之间没有共识。" },
+            { code: "D", text: "宇宙灵魂的某种投射，是不可言说的“道”。" }
+        ]},
+        { text: "如果一台超级计算机能完美预测你未来一年的所有决定，你会：", options: [
+            { code: "A", text: "感到绝望，因为自由意志被否定了。" },
+            { code: "B", text: "感到欣慰，这证明宇宙是有秩序和因果可循的。" },
+            { code: "C", text: "不相信它能算准，因为“我”的行动具有绝对的偶然性。" },
+            { code: "D", text: "利用这个结果去优化生活，顺应命运的潮流。" }
+        ]},
+        { text: "面对一个“不可证伪”的概念（如上帝或平行宇宙），你的态度是：", options: [
+            { code: "A", text: "不能证明其为真，就默认为假。" },
+            { code: "B", text: "既然无法证明，讨论它就毫无意义，保持沉默。" },
+            { code: "C", text: "即使无法证明，如果相信它能让生活变好，那它就是真理。" },
+            { code: "D", text: "这种超越理性的存在正是世界迷人所在。" }
+        ]},
+        { text: "经典电车难题：杀一救五。你的核心纠结在于：", options: [
+            { code: "A", text: "后果：五个人的生命价值大于一个人。" },
+            { code: "B", text: "原则：杀人本身就是绝对错误的，无论救多少人。" },
+            { code: "C", text: "身份：作为操作者，我是否有权决定他人生死？" },
+            { code: "D", text: "命运：这本就是一场悲剧，无需在逻辑上求得圆满。" }
+        ]},
+        { text: "一个从未被发现的恶行（如私下偷走一笔不义之财救人），它是“恶”吗？", options: [
+            { code: "A", text: "是，因为违反了普遍律令。" },
+            { code: "B", text: "不是，如果没有产生负面后果，它就是中性的。" },
+            { code: "C", text: "取决于行为者的动机是否纯正。" },
+            { code: "D", text: "这种界定本身就是强者为了统治弱者编造的谎言。" }
+        ]},
+        { text: "假如社会可以通过药物抹除所有人的“犯罪冲动”，你支持吗？", options: [
+            { code: "A", text: "支持，社会秩序和安全是第一位的。" },
+            { code: "B", text: "反对，没有选择“恶”的自由，也就没有真正的“善”。" },
+            { code: "C", text: "反对，这是对人类天性的粗暴阉割。" },
+            { code: "D", text: "支持，只要这种药物能最大程度减少痛苦。" }
+        ]},
+        { text: "你认为人类对动物的同情心来源于：", options: [
+            { code: "A", text: "同样的生命痛感，这是普世的怜悯。" },
+            { code: "B", text: "一种互利互惠的潜在社会契约。" },
+            { code: "C", text: "强者对弱者的一种自我感动的施舍。" },
+            { code: "D", text: "万物一体，伤害它即是伤害自己。" }
+        ]},
+        { text: "如果要建立一个理想国，你认为最重要的基石是：", options: [
+            { code: "A", text: "绝对的公平，尤其是对最底层人的保障。" },
+            { code: "B", text: "绝对的自由，只要不侵犯他人，政府无权干涉。" },
+            { code: "C", text: "智慧，应由各领域最卓越的人掌权。" },
+            { code: "D", text: "传统与礼治，用习惯法而非行政指令。" }
+        ]},
+        { text: "当法律与你个人的良知发生冲突时，你会：", options: [
+            { code: "A", text: "服从法律，因为法律是社会契约的底线。" },
+            { code: "B", text: "遵循良知，法律若是邪恶的，便没有约束力。" },
+            { code: "C", text: "灵活应对，寻找法律缝隙实现个人正义。" },
+            { code: "D", text: "隐居避世，不与任何体制产生冲突。" }
+        ]},
+        { text: "你如何看待社会中的贫富差距？", options: [
+            { code: "A", text: "这是竞争的必然结果，是文明进步的动力。" },
+            { code: "B", text: "这是阶级压迫的结果，必须彻底消除。" },
+            { code: "C", text: "只要最穷的人生活也在改善，差距是可以容忍的。" },
+            { code: "D", text: "贫富本是幻象，内心充实才是真富足。" }
+        ]},
+        { text: "面对死亡，你最认同以下哪种慰藉？", options: [
+            { code: "A", text: "原子回归自然，个体消失但物质永恒。" },
+            { code: "B", text: "死亡是人生最完整的一次谢幕，赋予生以意义。" },
+            { code: "C", text: "死亡不过是进入另一个更高维度的门槛。" },
+            { code: "D", text: "死亡本身就是虚无，不值得讨论。" }
+        ]},
+        { text: "如果生命注定是一场无止境且无意义的重复，你会：", options: [
+            { code: "A", text: "绝望自毁，因为没有终点。" },
+            { code: "B", text: "在推石的过程中通过反抗找到尊严。" },
+            { code: "C", text: "试图在重复中发现细微的审美愉悦。" },
+            { code: "D", text: "接受这种平庸，将其视为修行。" }
+        ]},
+        { text: "你认为“自我”是：", options: [
+            { code: "A", text: "一个稳定的、具有连续性的理性实体。" },
+            { code: "B", text: "随时间流逝的一组破碎的感知碎片。" },
+            { code: "C", text: "此时此地社会关系的总和。" },
+            { code: "D", text: "被语言和符号构建出来的幻觉。" }
+        ]},
+        { text: "当你获得巨大的权力或财富时，你会觉得这是：", options: [
+            { code: "A", text: "命定的责任，必须用来造福社会。" },
+            { code: "B", text: "实现个人意志的工具，证明我的卓越。" },
+            { code: "C", text: "巨大的负担，会扰乱内心的平静。" },
+            { code: "D", text: "只是运气使然，随时可能失去。" }
+        ]},
+        { text: "看到一片壮丽的荒原，你感到的“崇高感”来自于：", options: [
+            { code: "A", text: "对大自然神圣造化的敬畏。" },
+            { code: "B", text: "感知到人类理性在无限面前的渺小与伟大。" },
+            { code: "C", text: "一种想要征服自然、开垦荒原的冲动。" },
+            { code: "D", text: "物我合一，感受到自己与荒原没有界限。" }
+        ]},
+        { text: "你认为艺术的最终目的是：", options: [
+            { code: "A", text: "模仿现实，揭示真理。" },
+            { code: "B", text: "发泄情感，获得灵魂的净化。" },
+            { code: "C", text: "批判现实，唤醒大众的意识。" },
+            { code: "D", text: "艺术就是它本身，无需任何外在目的。" }
+        ]},
+        { text: "面对人生中的痛苦，你的态度通常是：", options: [
+            { code: "A", text: "寻找痛苦的原因，通过逻辑将其化解。" },
+            { code: "B", text: "接受痛苦，将其视为磨炼意志的机会。" },
+            { code: "C", text: "剥离欲望，从而根除痛苦的来源。" },
+            { code: "D", text: "转移注意力，投入到即时的快乐中。" }
+        ]},
+        { text: "如果这个世界没有上帝，也没有预设的终极意义，那么：", options: [
+            { code: "A", text: "一切都是允许的，人类将陷入混乱。" },
+            { code: "B", text: "意义由我们自己创造，我们获得了真正的自由。" },
+            { code: "C", text: "这正好说明我们应该专注当下的柴米油盐。" },
+            { code: "D", text: "这反而证明了自然的自发性才是最美的。" }
+        ]},
+        { text: "你希望后世如何评价你的一生？", options: [
+            { code: "A", text: "一个履行了职责、无愧于心的人。" },
+            { code: "B", text: "一个创造了独特价值、不可替代的人。" },
+            { code: "C", text: "一个看透世事、优雅离开的过客。" },
+            { code: "D", text: "评价不重要，重要的是我曾真实地活过。" }
+        ]}
+    ];
+
+    // ---------- 状态 ----------
+    let userAnswers = new Array(20).fill(null);
+    let currentIdx = 0;
+    let allowTransition = true;
+    let balloonInterval = null;
+
+    // DOM 元素
+    const appContainer = document.getElementById('appContainer');
+    const foolsLayer = document.getElementById('foolsLayer');
+    const dynamicCard = document.getElementById('dynamicCard');
+    const prevBtn = document.getElementById('prevControlBtn');
+    const nextBtn = document.getElementById('nextControlBtn');
+    const currentQSpan = document.getElementById('currentQNumber');
+    const progressFillElem = document.getElementById('delicateProgress');
+    const mainNav = document.getElementById('mainNav');
+
+    // 辅助函数
+    function updateMetaDisplay() {
+        const shownNumber = (currentIdx + 1).toString().padStart(2, '0');
+        currentQSpan.innerText = shownNumber;
+        const answeredTotal = userAnswers.filter(a => a !== null).length;
+        const percent = (answeredTotal / 20) * 100;
+        progressFillElem.style.width = `${percent}%`;
+    }
+
+    let activeToast = null;
+    function showToastMessage(message, duration = 2000) {
+        if (activeToast) activeToast.remove();
+        const toastDiv = document.createElement('div');
+        toastDiv.className = 'toast-message';
+        toastDiv.innerText = message;
+        document.body.appendChild(toastDiv);
+        activeToast = toastDiv;
+        setTimeout(() => {
+            if (toastDiv && toastDiv.parentNode) toastDiv.remove();
+            if (activeToast === toastDiv) activeToast = null;
+        }, duration);
+    }
+
+    function highlightSelectedOption(selectedCode) {
+        const allOpts = document.querySelectorAll('.option-tile');
+        allOpts.forEach(opt => {
+            const codeVal = opt.getAttribute('data-opt-code');
+            if (codeVal === selectedCode) opt.classList.add('selected');
+            else opt.classList.remove('selected');
+        });
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderCurrentQuestion(withTransition = true) {
+        const qData = PHILOSOPHY_QUESTIONS[currentIdx];
+        const storedChoice = userAnswers[currentIdx];
+        let optionsHtml = '';
+        qData.options.forEach(opt => {
+            const isSel = (storedChoice === opt.code);
+            const selectedClass = isSel ? 'selected' : '';
+            optionsHtml += `
+                <div class="option-tile ${selectedClass}" data-opt-code="${opt.code}">
+                    <div class="option-prefix-light">${opt.code}</div>
+                    <div class="option-description">${escapeHtml(opt.text)}</div>
+                </div>
+            `;
+        });
+        const fullMarkup = `
+            <div class="inquiry-text">${escapeHtml(qData.text)}</div>
+            <div class="options-elegant" id="optionsDynamicArea">
+                ${optionsHtml}
+            </div>
+        `;
+        if (withTransition) {
+            dynamicCard.style.opacity = '0';
+            setTimeout(() => {
+                dynamicCard.innerHTML = fullMarkup;
+                dynamicCard.style.opacity = '1';
+                attachOptionsEvents();
+                if (storedChoice) highlightSelectedOption(storedChoice);
+                updateMetaDisplay();
+            }, 20);
+        } else {
+            dynamicCard.innerHTML = fullMarkup;
+            attachOptionsEvents();
+            if (storedChoice) highlightSelectedOption(storedChoice);
+            updateMetaDisplay();
+        }
+    }
+
+    function handleOptionSelection(selectedCode) {
+        if (!allowTransition) return;
+        userAnswers[currentIdx] = selectedCode;
+        highlightSelectedOption(selectedCode);
+        updateMetaDisplay();
+
+        if (currentIdx === PHILOSOPHY_QUESTIONS.length - 1) {
+            const allAnswered = userAnswers.every(ans => ans !== null);
+            if (allAnswered) launchAprilFools();
+            else showToastMessage("请完成所有探询", 1600);
+        } else {
+            allowTransition = false;
+            setTimeout(() => {
+                if (currentIdx < PHILOSOPHY_QUESTIONS.length - 1) {
+                    currentIdx++;
+                    renderCurrentQuestion(true);
+                    updateNavButtonsState();
+                }
+                allowTransition = true;
+            }, 160);
+        }
+    }
+
+    function manualNext() {
+        if (userAnswers[currentIdx] === null) {
+            showToastMessage("请先选择你的立场", 1500);
+            return;
+        }
+        if (currentIdx === PHILOSOPHY_QUESTIONS.length - 1) {
+            if (userAnswers.every(ans => ans !== null)) launchAprilFools();
+            else showToastMessage("请完成所有问题", 1500);
+            return;
+        }
+        if (currentIdx < PHILOSOPHY_QUESTIONS.length - 1) {
+            currentIdx++;
+            renderCurrentQuestion(true);
+            updateNavButtonsState();
+        }
+    }
+
+    function manualPrev() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            renderCurrentQuestion(true);
+            updateNavButtonsState();
+        }
+    }
+
+    function updateNavButtonsState() {
+        if (currentIdx === 0) prevBtn.classList.add('disabled');
+        else prevBtn.classList.remove('disabled');
+        if (currentIdx === PHILOSOPHY_QUESTIONS.length - 1) nextBtn.classList.remove('disabled');
+        else nextBtn.classList.remove('disabled');
+    }
+
+    function attachOptionsEvents() {
+        const container = document.getElementById('optionsDynamicArea');
+        if (!container) return;
+        const options = container.querySelectorAll('.option-tile');
+        options.forEach(opt => {
+            opt.removeEventListener('click', optionClickHandler);
+            opt.addEventListener('click', optionClickHandler);
+        });
+    }
+
+    function optionClickHandler(e) {
+        const tile = e.currentTarget;
+        const code = tile.getAttribute('data-opt-code');
+        if (code) handleOptionSelection(code);
+    }
+
+    // ---------- 礼花粒子效果 (canvas) ----------
+    function startConfetti() {
+        const canvas = document.createElement('canvas');
+        canvas.className = 'confetti-canvas';
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+
+        let particles = [];
+        const colors = ['#FF8AAE', '#FFB7C5', '#FFD0DD', '#FF5A88', '#FF98B9', '#FFE0EB'];
+        const particleCount = 220;
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height - height,
+                size: Math.random() * 6 + 3,
+                speedY: Math.random() * 8 + 5,
+                speedX: (Math.random() - 0.5) * 3,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                rotation: Math.random() * 360,
+                spin: (Math.random() - 0.5) * 8,
+                opacity: 1
+            });
+        }
+
+        let animationId;
+        let startTime = performance.now();
+        const duration = 2800;
+
+        function animate(now) {
+            const elapsed = now - startTime;
+            if (elapsed >= duration) {
+                cancelAnimationFrame(animationId);
+                canvas.remove();
+                return;
+            }
+            ctx.clearRect(0, 0, width, height);
+            for (let p of particles) {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += p.spin;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                ctx.restore();
+            }
+            animationId = requestAnimationFrame(animate);
+        }
+        animationId = requestAnimationFrame(animate);
+        window.addEventListener('resize', () => {
+            if (canvas.parentNode) {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                width = canvas.width;
+                height = canvas.height;
+            }
+        });
+    }
+
+    // ---------- 气球生成 (圆形) ----------
+    function generateBalloons(count) {
+        for (let i = 0; i < count; i++) {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon-light';
+            const size = 35 + Math.random() * 55;
+            balloon.style.width = `${size}px`;
+            balloon.style.height = `${size * 1.2}px`;
+            balloon.style.left = `${Math.random() * 100}%`;
+            balloon.style.bottom = `-${Math.random() * 70}px`;
+            balloon.style.animation = `floatUpwards ${5 + Math.random() * 7}s linear ${Math.random() * 4}s forwards`;
+            const hue = 320 + Math.random() * 40;
+            balloon.style.background = `radial-gradient(circle at 30% 35%, hsl(${hue}, 80%, 70%), hsl(${hue+10}, 85%, 60%))`;
+            foolsLayer.appendChild(balloon);
+            balloon.addEventListener('animationend', () => balloon.remove());
+        }
+    }
+
+    function stopBalloonInterval() {
+        if (balloonInterval) {
+            clearInterval(balloonInterval);
+            balloonInterval = null;
+        }
+    }
+
+    // 愚人节启动
+    function launchAprilFools() {
+        stopBalloonInterval();
+        appContainer.style.display = 'none';
+        mainNav.style.display = 'none';
+        foolsLayer.style.display = 'flex';
+        document.body.style.background = "#FFE6F0";
+        // 气球
+        generateBalloons(45);
+        balloonInterval = setInterval(() => {
+            if (foolsLayer.style.display === 'flex') generateBalloons(6);
+            else clearInterval(balloonInterval);
+        }, 1800);
+        // 礼花炸开
+        setTimeout(() => startConfetti(), 200);
+    }
+
+    // 重置所有
+    function resetFullExperience() {
+        stopBalloonInterval();
+        foolsLayer.style.display = 'none';
+        appContainer.style.display = 'block';
+        mainNav.style.display = 'block';
+        document.body.style.background = "#0B0B0F";
+        userAnswers.fill(null);
+        currentIdx = 0;
+        allowTransition = true;
+        renderCurrentQuestion(false);
+        updateMetaDisplay();
+        updateNavButtonsState();
+    }
+
+    // 导航栏交互
+    function showAboutDialog() {
+        showToastMessage("「哲学镜像」—— 二十道思辨之问，一场自我探询的仪式。", 3000);
+    }
+
+    function bindGlobalEvents() {
+        prevBtn.addEventListener('click', manualPrev);
+        nextBtn.addEventListener('click', manualNext);
+        document.getElementById('navResetBtn').addEventListener('click', resetFullExperience);
+        document.getElementById('navAboutBtn').addEventListener('click', showAboutDialog);
+        const foolsReset = document.getElementById('resetExperienceBtn');
+        if (foolsReset) foolsReset.addEventListener('click', resetFullExperience);
+    }
+
+    function init() {
+        renderCurrentQuestion(false);
+        updateMetaDisplay();
+        updateNavButtonsState();
+        bindGlobalEvents();
+    }
+    init();
+</script>
+</body>
+</html>
